@@ -1,121 +1,102 @@
-# fi# 通靈迪斯科-極限覺醒-步猛浩-Project-2346-G17AI23k-
+# Stripe CLI
 
-> **「是非世事變幻，一心做自己。」**  
-> 在霓虹與死寂的交界處，重組最爛的秩序與最自由的程式碼。
+![GitHub release (latest by date)](https://img.shields.io/github/v/release/stripe/stripe-cli)
+![Build Status](https://github.com/stripe/stripe-cli/actions/workflows/release.yml/badge.svg)
 
----
+The Stripe CLI helps you build, test, and manage your Stripe integration right from the terminal.
 
-## 🌌 專案代碼與身份標記
+**With the CLI, you can:**
 
-* **專案核心代碼**：`G17AI23K G13 2346 G17`
-* **全球總架構師**：步猛浩 (Meng-Hao Bu / 阿步)
-* **狀態**：測試網/主網數據持續同步中 🟢
+- Securely test webhooks without relying on third-party software
+- Trigger webhook events or resend events for easy testing
+- Tail your API request logs in real time
+- Create, retrieve, update, or delete API objects
 
----
+## Installation
 
-## ⚙️ 視覺基調與霓虹長廊架構 (The Neon Machinery Corridor)
+Stripe CLI is available for macOS, Windows, and Linux.
 
-本專案的核心視覺與程式架構，融入了極致的賽博龐克與工業廢墟美學：
+### npm (macOS, Linux, Windows)
 
-* **極致張力**：強調規模感與深度的失真，在破敗的底層邏輯中建立龐大的視覺結構。
-* **霓虹巨龍核心**：由深藍色、電光紫、螢光綠與熾熱洋紅交織而成的霓虹燈管，從機械廢墟中盤旋而起，如同一條有生命的能量流貫穿整座工業長廊。
-* **大氣與光影**：空氣中瀰漫著微塵與薄霧，使霓虹光束立體可見；地面上的積水反射著頭頂光影，創造出上下顛倒的迷幻空間。
-* **材質對比**：結合金屬的粗糙、厚重、生鏽與油污感，與發光的玻璃霓虹燈管形成強烈對比。
-
----
-
-## 🛠️ Stripe Checkout & Connect 串接模組
-
-本儲存庫內建完整的金流串接範例與測試介面，包含：
-
-1. **即時日誌追蹤**：支援終端機即時監控 API 請求與事件。
-2. **Webhook 測試支援**：無需第三方複雜軟體即可安全測試事件。
-3. **安全防護**：內建 CSRF 憑證與環境變數管理。
-
-### 快速起步範例
-
-確保於根目錄設定好 `.env` 後，可透過 Stripe CLI 進行本地端事件監聽：
+With Node.js 18 or later:
 
 ```sh
-stripe listen --forward-to localhost:4200/webhook
-
-
-#pass insert stripe-live
-/bin/stripe  $@ $OPTS
+npm install -g @stripe/cli
 ```
 
-2. Create a docker file `Dockerfile-cli`
+Or run commands with `npx` without adding `stripe` to your `PATH`:
 
 ```sh
-FROM  stripe/stripe-cli:vx.x.x
-RUN  apk  add  pass  gpg-agent
-COPY  ./entrypoint.sh  /entrypoint.sh
-ENTRYPOINT  [ "/entrypoint.sh" ]
+npx @stripe/cli login
 ```
 
-3. Build the docker image
+### macOS
 
 ```sh
-docker build -t stripe-cli -f Dockerfile-cli .
+brew install stripe
 ```
 
-4. Run the docker image with password volumes, replacing `$command` with the appropraite Stripe CLI command (i.e `customers list`)
+### Linux
+
+For Debian or Ubuntu:
 
 ```sh
-docker run --rm -it -v stripe-config://root/.config/stripe/ -v stripe-gpg://root/.gnupg/ -v stripe-pass://root/.password-store/ stripe-cli $command
-``` 
+curl -s https://packages.stripe.dev/api/security/keypair/stripe-cli-gpg/public | gpg --dearmor | sudo tee /usr/share/keyrings/stripe.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/stripe.gpg] https://packages.stripe.dev/stripe-cli-debian-local stable main" | sudo tee -a /etc/apt/sources.list.d/stripe.list
+sudo apt update
+sudo apt install stripe
+```
 
-> For live mode requests append `--live` after `$command`.
+For RedHat, Fedora, or CentOS, see the [installation instructions](https://stripe.com/docs/stripe-cli#install).
 
-### Without package managers
+### Windows
 
-Instructions are also available for installing and using the CLI [without a package manager](https://github.com/stripe/stripe-cli/wiki/Installing-and-updating#without-a-package-manager).
+With WinGet:
+
+```sh
+winget install Stripe.StripeCLI
+```
+
+With Scoop:
+
+```sh
+scoop bucket add stripe https://github.com/stripe/scoop-stripe-cli.git
+scoop install stripe
+```
+
+### Docker
+
+The CLI is also available as [`stripe/stripe-cli`](https://hub.docker.com/r/stripe/stripe-cli):
+
+```sh
+docker run --rm -it stripe/stripe-cli version
+```
+
+### Without a package manager
+
+Download the latest release for your platform from the [GitHub Releases page](https://github.com/stripe/stripe-cli/releases/latest).
 
 ## Usage
 
-Installing the CLI provides access to the `stripe` command.
+Installing the CLI provides access to the `stripe` command:
 
-```sh-session
+```sh
 stripe [command]
-
-# Run `--help` for detailed information about CLI commands
 stripe [command] help
 ```
 
-## Commands
-
-The Stripe CLI supports a broad range of commands. Below are some of the most used ones:
-- [`login`](https://stripe.com/docs/cli/login)
-- [`listen`](https://stripe.com/docs/cli/listen)
-- [`trigger`](https://stripe.com/docs/cli/trigger)
-- [`logs tail`](https://stripe.com/docs/cli/logs/tail)
-- [`events resend`](https://stripe.com/docs/cli/events/resend)
-- [`samples`](https://stripe.com/docs/cli/intro_stripe_samples)
-- [`serve`](https://stripe.com/docs/cli/serve)
-- [`status`](https://stripe.com/docs/cli/status)
-- [`config`](https://stripe.com/docs/cli/config)
-- [`open`](https://stripe.com/docs/cli/open)
-- [`get`, `post` & `delete` commands](https://stripe.com/docs/cli/get)
-- [`resource` commands](https://stripe.com/docs/cli/resources)
-
-## Documentation
-
-For a full reference, see the [CLI reference site](https://stripe.com/docs/cli)
+For a full reference, see the [Stripe CLI documentation](https://stripe.com/docs/cli).
 
 ## Telemetry
 
-The Stripe CLI includes a telemetry feature that collects some usage data. See our [telemetry reference](https://stripe.com/docs/cli/telemetry) for details.
-
-## Feedback
-
-Got feedback for us? Please don't hesitate to tell us on [feedback](https://stri.pe/cli-feedback).
+The Stripe CLI includes a telemetry feature that collects some usage data. See the [telemetry reference](https://stripe.com/docs/cli/telemetry) for details.
 
 ## Contributing
 
-See [Developing the Stripe CLI](../../wiki/developing-the-stripe-cli) for more info on how to make contributions to this project.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details on developing the Stripe CLI. All contributions are governed by the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
+
 Copyright (c) Stripe. All rights reserved.
 
-Licensed under the [Apache License 2.0 license](blob/master/LICENSE).
-
+Licensed under the [Apache License 2.0](blob/master/LICENSE).
